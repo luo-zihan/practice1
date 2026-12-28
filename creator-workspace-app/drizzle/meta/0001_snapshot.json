@@ -1,0 +1,992 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "bd2bdb7c-68f2-42c9-9fb9-95e5b4ee9980",
+  "prevId": "11997506-ee69-466f-865b-d0d40e22edd1",
+  "tables": {
+    "content_plans": {
+      "name": "content_plans",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "creator_profile_id": {
+          "name": "creator_profile_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "creator_account_id": {
+          "name": "creator_account_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "series_id": {
+          "name": "series_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "topic_id": {
+          "name": "topic_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "content_type": {
+          "name": "content_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "lifecycle_stage": {
+          "name": "lifecycle_stage",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "record_status": {
+          "name": "record_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "planned_publish_at": {
+          "name": "planned_publish_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "deleted_at": {
+          "name": "deleted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "content_plans_creator_profile_id_idx": {
+          "name": "content_plans_creator_profile_id_idx",
+          "columns": ["creator_profile_id"],
+          "isUnique": false
+        },
+        "content_plans_creator_account_id_idx": {
+          "name": "content_plans_creator_account_id_idx",
+          "columns": ["creator_account_id"],
+          "isUnique": false
+        },
+        "content_plans_series_id_idx": {
+          "name": "content_plans_series_id_idx",
+          "columns": ["series_id"],
+          "isUnique": false
+        },
+        "content_plans_topic_id_idx": {
+          "name": "content_plans_topic_id_idx",
+          "columns": ["topic_id"],
+          "isUnique": false
+        },
+        "content_plans_lifecycle_stage_idx": {
+          "name": "content_plans_lifecycle_stage_idx",
+          "columns": ["lifecycle_stage"],
+          "isUnique": false
+        },
+        "content_plans_record_status_idx": {
+          "name": "content_plans_record_status_idx",
+          "columns": ["record_status"],
+          "isUnique": false
+        },
+        "content_plans_planned_publish_at_idx": {
+          "name": "content_plans_planned_publish_at_idx",
+          "columns": ["planned_publish_at"],
+          "isUnique": false
+        },
+        "content_plans_account_status_planned_publish_idx": {
+          "name": "content_plans_account_status_planned_publish_idx",
+          "columns": ["creator_account_id", "record_status", "planned_publish_at"],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "content_plans_creator_profile_id_creator_profiles_id_fk": {
+          "name": "content_plans_creator_profile_id_creator_profiles_id_fk",
+          "tableFrom": "content_plans",
+          "tableTo": "creator_profiles",
+          "columnsFrom": ["creator_profile_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "content_plans_creator_account_id_creator_accounts_id_fk": {
+          "name": "content_plans_creator_account_id_creator_accounts_id_fk",
+          "tableFrom": "content_plans",
+          "tableTo": "creator_accounts",
+          "columnsFrom": ["creator_account_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "content_plans_series_id_content_series_id_fk": {
+          "name": "content_plans_series_id_content_series_id_fk",
+          "tableFrom": "content_plans",
+          "tableTo": "content_series",
+          "columnsFrom": ["series_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "content_plans_topic_id_topics_id_fk": {
+          "name": "content_plans_topic_id_topics_id_fk",
+          "tableFrom": "content_plans",
+          "tableTo": "topics",
+          "columnsFrom": ["topic_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "content_plans_content_type_check": {
+          "name": "content_plans_content_type_check",
+          "value": "\"content_plans\".\"content_type\" IN ('SHORT_VIDEO', 'IMAGE_TEXT', 'LONG_VIDEO', 'SHORT_TEXT', 'LIVE', 'OTHER')"
+        },
+        "content_plans_lifecycle_stage_check": {
+          "name": "content_plans_lifecycle_stage_check",
+          "value": "\"content_plans\".\"lifecycle_stage\" IN ('IDEA', 'PLANNING', 'SCRIPTING', 'READY_TO_SHOOT', 'SHOOTING', 'READY_TO_EDIT', 'EDITING', 'READY_TO_PUBLISH', 'PUBLISHED', 'REVIEWED')"
+        },
+        "content_plans_record_status_check": {
+          "name": "content_plans_record_status_check",
+          "value": "\"content_plans\".\"record_status\" IN ('ACTIVE', 'PAUSED', 'CANCELLED', 'ARCHIVED')"
+        },
+        "content_plans_archived_at_consistency_check": {
+          "name": "content_plans_archived_at_consistency_check",
+          "value": "(\"content_plans\".\"record_status\" IN ('ACTIVE', 'PAUSED', 'CANCELLED') AND \"content_plans\".\"archived_at\" IS NULL) OR (\"content_plans\".\"record_status\" = 'ARCHIVED' AND \"content_plans\".\"archived_at\" IS NOT NULL)"
+        }
+      }
+    },
+    "content_series": {
+      "name": "content_series",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "creator_profile_id": {
+          "name": "creator_profile_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "creator_account_id": {
+          "name": "creator_account_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "deleted_at": {
+          "name": "deleted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "content_series_creator_profile_id_idx": {
+          "name": "content_series_creator_profile_id_idx",
+          "columns": ["creator_profile_id"],
+          "isUnique": false
+        },
+        "content_series_creator_account_id_idx": {
+          "name": "content_series_creator_account_id_idx",
+          "columns": ["creator_account_id"],
+          "isUnique": false
+        },
+        "content_series_status_idx": {
+          "name": "content_series_status_idx",
+          "columns": ["status"],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "content_series_creator_profile_id_creator_profiles_id_fk": {
+          "name": "content_series_creator_profile_id_creator_profiles_id_fk",
+          "tableFrom": "content_series",
+          "tableTo": "creator_profiles",
+          "columnsFrom": ["creator_profile_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "content_series_creator_account_id_creator_accounts_id_fk": {
+          "name": "content_series_creator_account_id_creator_accounts_id_fk",
+          "tableFrom": "content_series",
+          "tableTo": "creator_accounts",
+          "columnsFrom": ["creator_account_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "content_series_status_check": {
+          "name": "content_series_status_check",
+          "value": "\"content_series\".\"status\" IN ('ACTIVE', 'ARCHIVED')"
+        },
+        "content_series_archived_at_consistency_check": {
+          "name": "content_series_archived_at_consistency_check",
+          "value": "(\"content_series\".\"status\" = 'ACTIVE' AND \"content_series\".\"archived_at\" IS NULL) OR (\"content_series\".\"status\" = 'ARCHIVED' AND \"content_series\".\"archived_at\" IS NOT NULL)"
+        }
+      }
+    },
+    "creator_accounts": {
+      "name": "creator_accounts",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "creator_profile_id": {
+          "name": "creator_profile_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "platform_kind": {
+          "name": "platform_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "platform_account_id": {
+          "name": "platform_account_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "handle": {
+          "name": "handle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "deleted_at": {
+          "name": "deleted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "creator_accounts_creator_profile_id_idx": {
+          "name": "creator_accounts_creator_profile_id_idx",
+          "columns": ["creator_profile_id"],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "creator_accounts_creator_profile_id_creator_profiles_id_fk": {
+          "name": "creator_accounts_creator_profile_id_creator_profiles_id_fk",
+          "tableFrom": "creator_accounts",
+          "tableTo": "creator_profiles",
+          "columnsFrom": ["creator_profile_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "creator_accounts_platform_kind_check": {
+          "name": "creator_accounts_platform_kind_check",
+          "value": "\"creator_accounts\".\"platform_kind\" IN ('XIAOHONGSHU', 'TIKTOK', 'DOUYIN', 'INSTAGRAM', 'YOUTUBE', 'THREADS', 'CUSTOM')"
+        },
+        "creator_accounts_status_check": {
+          "name": "creator_accounts_status_check",
+          "value": "\"creator_accounts\".\"status\" IN ('ACTIVE', 'PAUSED', 'ARCHIVED')"
+        },
+        "creator_accounts_archived_at_consistency_check": {
+          "name": "creator_accounts_archived_at_consistency_check",
+          "value": "(\"creator_accounts\".\"status\" IN ('ACTIVE', 'PAUSED') AND \"creator_accounts\".\"archived_at\" IS NULL) OR (\"creator_accounts\".\"status\" = 'ARCHIVED' AND \"creator_accounts\".\"archived_at\" IS NOT NULL)"
+        }
+      }
+    },
+    "creator_profiles": {
+      "name": "creator_profiles",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "deleted_at": {
+          "name": "deleted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "creator_profiles_status_check": {
+          "name": "creator_profiles_status_check",
+          "value": "\"creator_profiles\".\"status\" IN ('ACTIVE', 'ARCHIVED')"
+        },
+        "creator_profiles_archived_at_consistency_check": {
+          "name": "creator_profiles_archived_at_consistency_check",
+          "value": "(\"creator_profiles\".\"status\" = 'ACTIVE' AND \"creator_profiles\".\"archived_at\" IS NULL) OR (\"creator_profiles\".\"status\" = 'ARCHIVED' AND \"creator_profiles\".\"archived_at\" IS NOT NULL)"
+        }
+      }
+    },
+    "database_metadata": {
+      "name": "database_metadata",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "schema_version": {
+          "name": "schema_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "database_format_version": {
+          "name": "database_format_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "last_migration_id": {
+          "name": "last_migration_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(current_timestamp)"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(current_timestamp)"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "ideas": {
+      "name": "ideas",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "creator_profile_id": {
+          "name": "creator_profile_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "creator_account_id": {
+          "name": "creator_account_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "deleted_at": {
+          "name": "deleted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "ideas_creator_profile_id_idx": {
+          "name": "ideas_creator_profile_id_idx",
+          "columns": ["creator_profile_id"],
+          "isUnique": false
+        },
+        "ideas_creator_account_id_idx": {
+          "name": "ideas_creator_account_id_idx",
+          "columns": ["creator_account_id"],
+          "isUnique": false
+        },
+        "ideas_status_idx": {
+          "name": "ideas_status_idx",
+          "columns": ["status"],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "ideas_creator_profile_id_creator_profiles_id_fk": {
+          "name": "ideas_creator_profile_id_creator_profiles_id_fk",
+          "tableFrom": "ideas",
+          "tableTo": "creator_profiles",
+          "columnsFrom": ["creator_profile_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "ideas_creator_account_id_creator_accounts_id_fk": {
+          "name": "ideas_creator_account_id_creator_accounts_id_fk",
+          "tableFrom": "ideas",
+          "tableTo": "creator_accounts",
+          "columnsFrom": ["creator_account_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "ideas_status_check": {
+          "name": "ideas_status_check",
+          "value": "\"ideas\".\"status\" IN ('ACTIVE', 'ARCHIVED')"
+        },
+        "ideas_archived_at_consistency_check": {
+          "name": "ideas_archived_at_consistency_check",
+          "value": "(\"ideas\".\"status\" = 'ACTIVE' AND \"ideas\".\"archived_at\" IS NULL) OR (\"ideas\".\"status\" = 'ARCHIVED' AND \"ideas\".\"archived_at\" IS NOT NULL)"
+        }
+      }
+    },
+    "topics": {
+      "name": "topics",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "creator_profile_id": {
+          "name": "creator_profile_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "creator_account_id": {
+          "name": "creator_account_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "summary": {
+          "name": "summary",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "deleted_at": {
+          "name": "deleted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "topics_creator_profile_id_idx": {
+          "name": "topics_creator_profile_id_idx",
+          "columns": ["creator_profile_id"],
+          "isUnique": false
+        },
+        "topics_creator_account_id_idx": {
+          "name": "topics_creator_account_id_idx",
+          "columns": ["creator_account_id"],
+          "isUnique": false
+        },
+        "topics_status_idx": {
+          "name": "topics_status_idx",
+          "columns": ["status"],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "topics_creator_profile_id_creator_profiles_id_fk": {
+          "name": "topics_creator_profile_id_creator_profiles_id_fk",
+          "tableFrom": "topics",
+          "tableTo": "creator_profiles",
+          "columnsFrom": ["creator_profile_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "topics_creator_account_id_creator_accounts_id_fk": {
+          "name": "topics_creator_account_id_creator_accounts_id_fk",
+          "tableFrom": "topics",
+          "tableTo": "creator_accounts",
+          "columnsFrom": ["creator_account_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "topics_status_check": {
+          "name": "topics_status_check",
+          "value": "\"topics\".\"status\" IN ('ACTIVE', 'ARCHIVED')"
+        },
+        "topics_archived_at_consistency_check": {
+          "name": "topics_archived_at_consistency_check",
+          "value": "(\"topics\".\"status\" = 'ACTIVE' AND \"topics\".\"archived_at\" IS NULL) OR (\"topics\".\"status\" = 'ARCHIVED' AND \"topics\".\"archived_at\" IS NOT NULL)"
+        }
+      }
+    },
+    "trend_topics": {
+      "name": "trend_topics",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "creator_profile_id": {
+          "name": "creator_profile_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "creator_account_id": {
+          "name": "creator_account_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "source_type": {
+          "name": "source_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "source_ref": {
+          "name": "source_ref",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "evidence": {
+          "name": "evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "observed_at": {
+          "name": "observed_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "deleted_at": {
+          "name": "deleted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "trend_topics_creator_profile_id_idx": {
+          "name": "trend_topics_creator_profile_id_idx",
+          "columns": ["creator_profile_id"],
+          "isUnique": false
+        },
+        "trend_topics_creator_account_id_idx": {
+          "name": "trend_topics_creator_account_id_idx",
+          "columns": ["creator_account_id"],
+          "isUnique": false
+        },
+        "trend_topics_status_idx": {
+          "name": "trend_topics_status_idx",
+          "columns": ["status"],
+          "isUnique": false
+        },
+        "trend_topics_observed_at_idx": {
+          "name": "trend_topics_observed_at_idx",
+          "columns": ["observed_at"],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "trend_topics_creator_profile_id_creator_profiles_id_fk": {
+          "name": "trend_topics_creator_profile_id_creator_profiles_id_fk",
+          "tableFrom": "trend_topics",
+          "tableTo": "creator_profiles",
+          "columnsFrom": ["creator_profile_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "trend_topics_creator_account_id_creator_accounts_id_fk": {
+          "name": "trend_topics_creator_account_id_creator_accounts_id_fk",
+          "tableFrom": "trend_topics",
+          "tableTo": "creator_accounts",
+          "columnsFrom": ["creator_account_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "trend_topics_source_type_check": {
+          "name": "trend_topics_source_type_check",
+          "value": "\"trend_topics\".\"source_type\" IN ('PLATFORM', 'ARTICLE', 'SEARCH', 'MANUAL_OBSERVATION', 'OTHER')"
+        },
+        "trend_topics_status_check": {
+          "name": "trend_topics_status_check",
+          "value": "\"trend_topics\".\"status\" IN ('ACTIVE', 'ARCHIVED')"
+        },
+        "trend_topics_archived_at_consistency_check": {
+          "name": "trend_topics_archived_at_consistency_check",
+          "value": "(\"trend_topics\".\"status\" = 'ACTIVE' AND \"trend_topics\".\"archived_at\" IS NULL) OR (\"trend_topics\".\"status\" = 'ARCHIVED' AND \"trend_topics\".\"archived_at\" IS NOT NULL)"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

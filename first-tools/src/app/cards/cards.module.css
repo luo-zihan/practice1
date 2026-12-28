@@ -1,0 +1,209 @@
+/* ── 卡片本體與翻牌 ───────────────────────── */
+.card {
+  position: relative;
+  isolation: isolate;
+  width: 9rem;
+  aspect-ratio: 5 / 7;
+  perspective: 1000px;
+}
+@media (min-width: 640px) {
+  .card {
+    width: 10.5rem;
+  }
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.flipped .inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ── 背面 ────────────────────────────────── */
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 3px solid rgb(255 255 255 / 0.25);
+  background:
+    radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.12), transparent 60%),
+    repeating-linear-gradient(45deg, #2e1065 0 10px, #3b0764 10px 20px);
+  transition: filter 0.2s;
+}
+.back:hover {
+  filter: brightness(1.25);
+}
+.flipped .back {
+  pointer-events: none;
+}
+
+.emblem {
+  display: flex;
+  width: 4rem;
+  height: 4rem;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid rgb(255 255 255 / 0.5);
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.25);
+  color: white;
+  font-size: 2rem;
+}
+
+/* 稀有度預告：背面就看得出光芒 */
+.rR .back {
+  box-shadow: 0 0 18px 2px rgb(96 165 250 / 0.55);
+}
+.rSR .back {
+  animation: teaseSR 1.2s ease-in-out infinite;
+}
+.rSSR .back {
+  border-color: #fbbf24;
+  animation: teaseSSR 0.8s ease-in-out infinite;
+}
+@keyframes teaseSR {
+  50% {
+    box-shadow: 0 0 28px 6px rgb(192 132 252 / 0.75);
+  }
+}
+@keyframes teaseSSR {
+  0%,
+  100% {
+    box-shadow: 0 0 22px 4px rgb(251 191 36 / 0.6);
+  }
+  50% {
+    box-shadow: 0 0 44px 12px rgb(251 191 36 / 0.95);
+  }
+}
+
+/* ── 正面 ────────────────────────────────── */
+.front {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem;
+  transform: rotateY(180deg);
+  pointer-events: none;
+  border: 3px solid var(--rarity);
+  background: linear-gradient(160deg, hsl(var(--hue) 70% 48%), hsl(var(--hue) 60% 16%));
+  color: white;
+}
+.flipped .front {
+  pointer-events: auto;
+}
+
+.rSSR .front {
+  border-color: transparent;
+  background:
+    linear-gradient(160deg, hsl(var(--hue) 70% 48%), hsl(var(--hue) 60% 16%)) padding-box,
+    linear-gradient(135deg, #fde68a, #f59e0b, #fef3c7, #d97706) border-box;
+}
+
+/* SR / SSR 閃卡光澤 */
+.rSR .front::after,
+.rSSR .front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.35) 45%, transparent 60%);
+  background-size: 250% 100%;
+  mix-blend-mode: overlay;
+  animation: holo 2.6s linear infinite;
+}
+.rSSR .front::after {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    hsl(0 100% 70% / 0.4),
+    hsl(60 100% 70% / 0.4),
+    hsl(180 100% 70% / 0.4),
+    hsl(280 100% 70% / 0.4),
+    transparent 80%
+  );
+  background-size: 250% 100%;
+  mix-blend-mode: color-dodge;
+  animation-duration: 1.8s;
+}
+@keyframes holo {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* 翻出 SR / SSR 時的爆光 */
+.flipped.rSR::before,
+.flipped.rSSR::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(192 132 252 / 0.7), transparent 60%);
+  animation: flash 1s ease-out 0.25s both;
+}
+.flipped.rSSR::before {
+  inset: -60%;
+  background: radial-gradient(circle, rgb(251 191 36 / 0.85), transparent 60%);
+  animation-duration: 1.4s;
+}
+@keyframes flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+/* ── 發牌 ────────────────────────────────── */
+.deal {
+  animation: deal 0.5s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  animation-delay: calc(var(--i) * 110ms);
+}
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(120px) rotate(-8deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deal,
+  .rSR .back,
+  .rSSR .back,
+  .rSR .front::after,
+  .rSSR .front::after,
+  .flipped.rSR::before,
+  .flipped.rSSR::before {
+    animation: none;
+  }
+  .inner {
+    transition-duration: 0.15s;
+  }
+}

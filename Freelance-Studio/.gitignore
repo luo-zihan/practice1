@@ -1,0 +1,30 @@
+
+# Python 虛擬環境
+.venv/
+venv/
+
+# Python 快取
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 敏感資料
+.env
+.env.*
+!.env.example
+
+# 本機資料庫
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# 編輯器設定
+.vscode/
+.idea/
+
+# 作業系統暫存
+.DS_Store
+Thumbs.db

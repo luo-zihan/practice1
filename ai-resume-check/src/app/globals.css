@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* 白、石墨灰、靛藍；嚴重度用紅／琥珀小點 */
+:root {
+  --bg: #ffffff;
+  --subtle: #f8f9fb;
+  --canvas: #f2f4f7;
+  --line: #e4e7ec;
+  --line-strong: #d0d5dd;
+  --text: #1f2329;
+  --text-2: #344054;
+  --muted: #5d6675;
+  --faint: #98a2b3;
+
+  --graphite: #17191e;
+  --graphite-2: #2a2d34;
+  --graphite-3: #3a3e46;
+  --on-graphite: #e6e8ec;
+  --on-graphite-muted: #8f96a3;
+
+  --indigo: #4338ca;
+  --indigo-hover: #3730a3;
+  --indigo-50: #eef2ff;
+  --indigo-200: #c7d2fe;
+  --indigo-300: #a5b4fc;
+
+  --danger: #b42318;
+  --danger-dot: #d92d20;
+  --danger-50: #fef3f2;
+  --danger-200: #fecdca;
+  --warn: #b54708;
+  --warn-dot: #dc6803;
+  --warn-50: #fffaeb;
+  --low-dot: #98a2b3;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-subtle: var(--subtle);
+  --color-canvas: var(--canvas);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-graphite: var(--graphite);
+  --color-graphite-2: var(--graphite-2);
+  --color-graphite-3: var(--graphite-3);
+  --color-on-graphite: var(--on-graphite);
+  --color-on-graphite-muted: var(--on-graphite-muted);
+  --color-indigo: var(--indigo);
+  --color-indigo-hover: var(--indigo-hover);
+  --color-indigo-50: var(--indigo-50);
+  --color-indigo-200: var(--indigo-200);
+  --color-indigo-300: var(--indigo-300);
+  --color-danger: var(--danger);
+  --color-danger-dot: var(--danger-dot);
+  --color-danger-50: var(--danger-50);
+  --color-danger-200: var(--danger-200);
+  --color-warn: var(--warn);
+  --color-warn-dot: var(--warn-dot);
+  --color-warn-50: var(--warn-50);
+  --color-low-dot: var(--low-dot);
+
+  --font-sans: var(--font-inter), var(--font-noto-sans), ui-sans-serif, system-ui, "PingFang TC",
+    "Microsoft JhengHei", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --shadow-panel: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-raised: 0 1px 2px rgb(16 24 40 / 0.05), 0 12px 32px -12px rgb(16 24 40 / 0.18);
+
+  --animate-progress: progress 1.4s ease-in-out infinite;
+  @keyframes progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

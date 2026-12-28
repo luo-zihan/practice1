@@ -1,0 +1,250 @@
+/* 籤筒背後的光暈，顏色由 --hue 控制（每次抽籤隨機） */
+.glow {
+  background: radial-gradient(
+    circle,
+    hsl(var(--hue, 280) 90% 60% / 0.45),
+    transparent 65%
+  );
+  transition: background 0.6s ease;
+}
+
+/* ── 動畫 1：搖籤 ───────────────────────── */
+.shake {
+  transform-origin: 50% 90%;
+  animation: shake var(--speed) ease-in-out infinite;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: rotate(0) translateX(0);
+  }
+  25% {
+    transform: rotate(calc(var(--amp) * -1)) translateX(-6px);
+  }
+  75% {
+    transform: rotate(var(--amp)) translateX(6px);
+  }
+}
+
+/* ── 動畫 2：旋轉籤筒 ───────────────────── */
+.spin {
+  animation: spin var(--duration) cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+}
+@keyframes spin {
+  to {
+    transform: rotate(calc(var(--turns) * 360deg * var(--dir)));
+  }
+}
+
+/* ── 動畫 3：彈跳（搭配籤枝亂舞） ─────────── */
+.bounce {
+  transform-origin: 50% 100%;
+  animation: bounce var(--speed) cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.05, 0.95);
+  }
+  50% {
+    transform: translateY(calc(var(--jump) * -1)) scale(0.96, 1.04);
+  }
+}
+
+/* ── 呼吸（跑馬燈 / 星光環繞時使用） ────────── */
+.pulse {
+  animation: pulse 0.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.06);
+    filter: brightness(1.25);
+  }
+}
+
+/* ── 動畫 4：星光環繞 ───────────────────── */
+.orbit {
+  animation: orbit var(--duration) ease-in forwards;
+  animation-delay: var(--delay);
+  transform: scale(0);
+}
+@keyframes orbit {
+  0% {
+    transform: rotate(var(--start)) translateX(var(--r)) scale(0);
+  }
+  15% {
+    transform: rotate(calc(var(--start) + 90deg * var(--dir)))
+      translateX(var(--r)) scale(1);
+  }
+  80% {
+    transform: rotate(calc(var(--start) + 600deg * var(--dir)))
+      translateX(var(--r)) scale(1);
+  }
+  100% {
+    transform: rotate(calc(var(--start) + 720deg * var(--dir))) translateX(0)
+      scale(0);
+  }
+}
+
+/* ── 動畫 5：籤枝亂舞 ───────────────────── */
+.fly {
+  opacity: 0;
+  animation: fly var(--flight) ease-out infinite;
+  animation-delay: var(--delay);
+}
+@keyframes fly {
+  0% {
+    transform: translate(-50%, 0) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), var(--dy)) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* ── 揭曉 ──────────────────────────────── */
+.stickRise {
+  animation: stickRise 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+@keyframes stickRise {
+  from {
+    transform: translate(-50%, 60px);
+  }
+  to {
+    transform: translate(-50%, -70px);
+  }
+}
+
+.pop {
+  animation: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.6) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake,
+  .bounce,
+  .pulse,
+  .fly {
+    animation: none;
+  }
+}
+
+/* ── 下沉限定：小貓噴鼻血 ───────────────────
+   時間軸（佔 --duration 的百分比）：
+   0–12% 登場 / 30% 看到結果、愛心眼 / 30–56% 激動發抖
+   58% 噴鼻血 / 85–100% 幸福地往後倒 */
+.catWrap {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: catMood var(--duration) ease-out forwards;
+}
+@keyframes catMood {
+  0% { transform: translateY(40px) scale(0); }
+  8% { transform: translateY(0) scale(1.1); }
+  12%, 30% { transform: scale(1) rotate(0); }
+  33%, 39%, 45%, 51% { transform: scale(1.04) rotate(calc(var(--amp) * -1)); }
+  36%, 42%, 48%, 54% { transform: scale(1.04) rotate(var(--amp)); }
+  58% { transform: scale(1.12) rotate(0) translateY(-6px); }
+  64%, 85% { transform: scale(1) rotate(0); }
+  100% { transform: rotate(-14deg) translateY(8px); }
+}
+
+.eyesNormal {
+  animation: hideFrom30 var(--duration) step-end forwards;
+}
+@keyframes hideFrom30 {
+  0% { opacity: 1; }
+  30%, 100% { opacity: 0; }
+}
+
+.eyesHeart {
+  opacity: 0;
+  animation: showFrom30 var(--duration) step-end forwards;
+}
+@keyframes showFrom30 {
+  0% { opacity: 0; }
+  30%, 100% { opacity: 1; }
+}
+
+.heartbeat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartbeat 0.35s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  50% { transform: scale(1.25); }
+}
+
+.blush {
+  opacity: 0;
+  animation: blush var(--duration) linear forwards;
+}
+@keyframes blush {
+  0%, 25% { opacity: 0; }
+  40%, 100% { opacity: 0.85; }
+}
+
+.bloodStream {
+  transform-box: fill-box;
+  transform-origin: top;
+  transform: scaleY(0);
+  animation: bleed var(--duration) ease-out forwards;
+}
+@keyframes bleed {
+  0%, 57% { transform: scaleY(0); }
+  63%, 100% { transform: scaleY(1); }
+}
+
+.drop {
+  opacity: 0;
+  animation: drop 0.6s ease-in infinite;
+  animation-delay: var(--delay);
+}
+@keyframes drop {
+  0% { transform: translate(0, 0); opacity: 1; }
+  40% { transform: translate(calc(var(--dx) * 0.5), -24px); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+
+.exclaim {
+  opacity: 0;
+  animation: exclaim var(--duration) step-end forwards;
+}
+@keyframes exclaim {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  58%, 100% { opacity: 0; }
+}
+
+.floatHeart {
+  opacity: 0;
+  animation: floatHeart 1.4s ease-out infinite;
+}
+@keyframes floatHeart {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-40px); opacity: 0; }
+}
+
+.puff {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: puff var(--duration) ease-out forwards;
+}
+@keyframes puff {
+  0%, 57% { opacity: 0; transform: scale(0.4); }
+  62% { opacity: 1; transform: scale(1.2); }
+  68%, 92% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}

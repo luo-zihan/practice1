@@ -1,0 +1,82 @@
+:root {
+  --color-bg: #faf7f2;
+  --color-bg-elevated: #ffffff;
+  --color-bg-soft: #f1ece3;
+  --color-text: #2c2622;
+  --color-text-muted: #756b62;
+  --color-border: #e6ddd0;
+  --color-primary: #b06a4c;
+  --color-primary-strong: #8f5138;
+  --color-primary-soft: #f0ded2;
+  --color-accent: #6f8f7c;
+  --color-accent-soft: #dfe9e1;
+  --color-danger: #b6493f;
+  --color-danger-soft: #f3ddd9;
+  --color-warning: #c08a3e;
+  --color-warning-soft: #f2e4c9;
+  --color-token: #c99a3a;
+  --color-nav-bg: #ffffff;
+  --color-nav-inactive: #9c9187;
+  --color-overlay: rgba(30, 24, 18, 0.45);
+  --card-radius: 18px;
+  --control-radius: 14px;
+  --edge-padding: 16px;
+  --btn-height: 52px;
+  --touch-min: 44px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --anim-tap: 150ms;
+  --anim-expand: 250ms;
+  --anim-page: 280ms;
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #16130f;
+  --color-bg-elevated: #211c17;
+  --color-bg-soft: #1c1712;
+  --color-text: #f1ebe3;
+  --color-text-muted: #b3a89c;
+  --color-border: #352e26;
+  --color-primary: #d99a76;
+  --color-primary-strong: #e8b696;
+  --color-primary-soft: #3a2a20;
+  --color-accent: #9bbba6;
+  --color-accent-soft: #263129;
+  --color-danger: #e08579;
+  --color-danger-soft: #3a231f;
+  --color-warning: #dcb772;
+  --color-warning-soft: #3a2f1a;
+  --color-token: #e8c463;
+  --color-nav-bg: #1b1712;
+  --color-nav-inactive: #75695d;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #16130f;
+    --color-bg-elevated: #211c17;
+    --color-bg-soft: #1c1712;
+    --color-text: #f1ebe3;
+    --color-text-muted: #b3a89c;
+    --color-border: #352e26;
+    --color-primary: #d99a76;
+    --color-primary-strong: #e8b696;
+    --color-primary-soft: #3a2a20;
+    --color-accent: #9bbba6;
+    --color-accent-soft: #263129;
+    --color-danger: #e08579;
+    --color-danger-soft: #3a231f;
+    --color-warning: #dcb772;
+    --color-warning-soft: #3a2f1a;
+    --color-token: #e8c463;
+    --color-nav-bg: #1b1712;
+    --color-nav-inactive: #75695d;
+    --color-overlay: rgba(0, 0, 0, 0.6);
+  }
+}
+
+[data-reduce-motion='true'] * {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
